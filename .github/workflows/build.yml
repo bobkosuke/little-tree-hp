@@ -1,0 +1,67 @@
+name: Build Quarkdown and Deploy
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - '**.qd'
+      - 'images/**'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Install Quarkdown
+        run: |
+          ASSET_URL=$(curl -fsSL https://api.github.com/repos/iamgio/quarkdown/releases/latest | jq -r '.assets[] | select(.name | endswith(".zip")) | .browser_download_url' | head -n 1)
+          echo "Downloading: $ASSET_URL"
+          curl -fsSL "$ASSET_URL" -o quarkdown.zip
+          unzip -q quarkdown.zip -d "$HOME/quarkdown"
+          rm -rf "$HOME/quarkdown/quarkdown/runtime"
+          QD_BIN=$(find "$HOME/quarkdown" -name quarkdown -type f | head -n 1)
+          chmod +x "$QD_BIN"
+          echo "$(dirname "$QD_BIN")" >> $GITHUB_PATH
+          rm quarkdown.zip
+
+      - name: Build HTML files
+        run: |
+          rm -rf docs && mkdir -p docs
+          find . -name '*.qd' -not -path './docs/*' | while read -r qd_file; do
+            echo "Building: $qd_file"
+            quarkdown c "$qd_file" -o docs_tmp
+            rel_dir=$(dirname "${qd_file#./}")
+            base_name=$(basename "$qd_file" .qd)
+            target_dir="docs/$rel_dir"
+            mkdir -p "$target_dir"
+            
+            sub_dir=$(find docs_tmp -mindepth 1 -maxdepth 1 -type d | head -n 1)
+            if [ -n "$sub_dir" ]; then
+              if [ "$base_name" = "index" ] && [ "$rel_dir" = "." ]; then
+                cp -r "$sub_dir"/* docs/
+              else
+                cp -r "$sub_dir"/* "$target_dir/"
+                cp "$sub_dir/index.html" "$target_dir/${base_name}.html"
+              fi
+            fi
+            rm -rf docs_tmp
+          done
+          if [ -d images ]; then cp -r images docs/; fi
+
+      - name: Commit and push updated docs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/
+          git diff --staged --quiet || (git commit -m "Auto-build HTML from .qd files" && git push)

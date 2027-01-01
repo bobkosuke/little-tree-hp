@@ -1,0 +1,19 @@
+.theme {galactic} layout:{latex}
+
+# リトル・トリー
+
+山の価値と愛着を次世代に継承するための仕組みをつくる。
+
+## 顧客別・目的別の入口
+- [地方自治体向け](01_services/for_municipalities.html)
+- [企業向け](01_services/for_corporations.html)
+- [林業事業体・山林所有者向け](01_services/for_forestry.html)
+- [個人向け](01_services/for_individuals.html)
+- [講演・執筆・取材](01_services/lecture_writing.html)
+
+## サービス・料金／実績／お問い合わせ
+- [サービス一覧・料金目安の早見表](01_services/index.html)
+- [主要プロジェクト（OPEN FOREST / 羽休めの里）](02_projects/open_forest.html)
+- [実績・受賞歴](03_archive/index.html)
+- [会社概要・代表プロフィール](04_about/company.html)
+- [お問い合わせ](05_contact/index.html)
