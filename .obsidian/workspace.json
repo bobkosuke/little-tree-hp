@@ -194,6 +194,10 @@
   },
   "active": "a4f0cb594dfea301",
   "lastOpenFiles": [
+    "docs/02_projects/theme/color/galactic/galactic.css.map",
+    "docs/02_projects/theme/color/galactic/galactic.css",
+    "docs/02_projects/theme/color/galactic",
+    "docs/02_projects/theme/color/galactic.checksum",
     "03_archive/audio_and_video.qd",
     "03_archive/writings_and_media.qd",
     "03_archive/works.qd",
@@ -201,10 +205,6 @@
     "03_archive/index.qd",
     "02_projects/open_forest.qd",
     "docs/01_services/theme/color/galactic/galactic.css.map",
-    "docs/01_services/theme/color/galactic/galactic.css",
-    "docs/01_services/theme/color/galactic",
-    "docs/01_services/theme/color/galactic.checksum",
-    "02_projects/haneyasume_no_sato.qd",
     "ようこそ.md"
   ]
 }
