@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "02_projects/open_forest.qd",
+                "file": "04_about/company.qd",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -21,7 +21,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "open_forest"
+              "title": "company"
             }
           }
         ]
@@ -102,7 +102,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "02_projects/open_forest.qd",
+                "file": "04_about/company.qd",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -121,7 +121,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "02_projects/open_forest.qd",
+                "file": "04_about/company.qd",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -164,7 +164,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "02_projects/open_forest.qd",
+                "file": "04_about/company.qd",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -194,17 +194,17 @@
   },
   "active": "a4f0cb594dfea301",
   "lastOpenFiles": [
+    "03_archive/audio_and_video.qd",
+    "03_archive/writings_and_media.qd",
+    "03_archive/works.qd",
+    "03_archive/lectures_and_tours.qd",
+    "03_archive/index.qd",
+    "02_projects/open_forest.qd",
+    "docs/01_services/theme/color/galactic/galactic.css.map",
+    "docs/01_services/theme/color/galactic/galactic.css",
+    "docs/01_services/theme/color/galactic",
+    "docs/01_services/theme/color/galactic.checksum",
     "02_projects/haneyasume_no_sato.qd",
-    "01_services/for_corporations.qd",
-    "docs/theme/layout/latex/latinmodern-mono/index.css",
-    "docs/theme/layout/latex/latinmodern-mono/LatinModern-Mono-Regular.woff",
-    "docs/theme/layout/latex/latinmodern-roman/LatinModern-Roman-Regular.woff2",
-    "docs/theme/layout/latex/latinmodern-mono/LatinModern-Mono-Italic.woff",
-    "docs/theme/layout/latex/latinmodern-roman/index.css",
-    "docs/theme/layout/latex/latinmodern-roman/LatinModern-Roman-Italic.woff2",
-    "docs/theme/layout/latex/latinmodern-roman/LatinModern-Roman-Bold.woff2",
-    "docs/theme/layout/latex/latinmodern-roman/LatinModern-Roman-BoldItalic.woff2",
-    "docs/theme/layout/latex/latinmodern-roman",
     "ようこそ.md"
   ]
 }
